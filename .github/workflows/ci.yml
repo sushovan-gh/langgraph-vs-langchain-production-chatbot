@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    env:
+      MOCK_MODE: "true"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.13
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install light dependencies (no torch, no Ollama)
+        run: |
+          uv venv --clear --python 3.13
+          uv pip install -r requirements-ci.txt
+
+      - name: Lint with ruff
+        run: .venv/bin/ruff check .
+
+      - name: Run tests in mock mode
+        run: .venv/bin/pytest -q
+
+      - name: Run the CLI demo in mock mode
+        run: .venv/bin/python -m src.demo

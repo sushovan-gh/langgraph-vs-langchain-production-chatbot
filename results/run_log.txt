@@ -1,0 +1,73 @@
+2026-12-31 14:42:40,964 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-31 14:42:40,986 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-31 14:42:40,986 WARNING huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-31 14:42:40,995 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2F1110a243fdf4706b3f48f1d95db1a4f5529b4d41%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-12-31 14:42:41,012 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-31 14:42:41,020 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config_sentence_transformers.json?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2F1110a243fdf4706b3f48f1d95db1a4f5529b4d41%2Fconfig_sentence_transformers.json=&etag=%22fd1b291129c607e5d49799f87cb219b27f98acdf%22 "HTTP/1.1 200 OK"
+2026-12-31 14:42:41,036 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-12-31 14:42:41,044 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2F1110a243fdf4706b3f48f1d95db1a4f5529b4d41%2FREADME.md=&etag=%2244af2e3b0fa3a0b6239e48422972bf755f28fde0%22 "HTTP/1.1 200 OK"
+2026-12-31 14:42:41,063 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-31 14:42:41,071 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/sentence_bert_config.json?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2F1110a243fdf4706b3f48f1d95db1a4f5529b4d41%2Fsentence_bert_config.json=&etag=%2259d594003bf59880a884c574bf88ef7555bb0202%22 "HTTP/1.1 200 OK"
+2026-12-31 14:42:41,094 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-12-31 14:42:41,110 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-31 14:42:41,118 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2F1110a243fdf4706b3f48f1d95db1a4f5529b4d41%2Fconfig.json=&etag=%2272b987fd805cfa2b58c4c8c952b274a11bfd5a00%22 "HTTP/1.1 200 OK"
+2026-12-31 14:42:41,286 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/model.safetensors "HTTP/1.1 200 OK"
+2026-12-31 14:42:41,328 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/xet-read-token/1110a243fdf4706b3f48f1d95db1a4f5529b4d41 "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 9687.70it/s]
+2026-12-31 14:42:42,745 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/processor_config.json "HTTP/1.1 404 Not Found"
+2026-12-31 14:42:42,764 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-31 14:42:42,783 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-31 14:42:42,803 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-31 14:42:42,813 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2F1110a243fdf4706b3f48f1d95db1a4f5529b4d41%2Ftokenizer_config.json=&etag=%22c79f2b6a0cea6f4b564fed1938984bace9d30ff0%22 "HTTP/1.1 200 OK"
+2026-12-31 14:42:42,838 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-31 14:42:42,864 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-31 14:42:42,879 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/vocab.txt "HTTP/1.1 307 Temporary Redirect"
+2026-12-31 14:42:42,889 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/vocab.txt?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2F1110a243fdf4706b3f48f1d95db1a4f5529b4d41%2Fvocab.txt=&etag=%22fb140275c155a9c7c5a3b3e0e77a9e839594a938%22 "HTTP/1.1 200 OK"
+2026-12-31 14:42:42,908 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-31 14:42:42,917 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2F1110a243fdf4706b3f48f1d95db1a4f5529b4d41%2Ftokenizer.json=&etag=%22cb202bfe2e3c98645018a6d12f182a434c9d3e02%22 "HTTP/1.1 200 OK"
+2026-12-31 14:42:42,944 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-12-31 14:42:42,961 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/special_tokens_map.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-31 14:42:42,969 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/special_tokens_map.json?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2F1110a243fdf4706b3f48f1d95db1a4f5529b4d41%2Fspecial_tokens_map.json=&etag=%22e7b0375001f109a6b8873d756ad4f7bbb15fbaa5%22 "HTTP/1.1 200 OK"
+2026-12-31 14:42:42,987 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-12-31 14:42:43,037 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-31 14:42:43,046 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling%2Fconfig.json?%2Fsentence-transformers%2Fall-MiniLM-L6-v2%2Fresolve%2F1110a243fdf4706b3f48f1d95db1a4f5529b4d41%2F1_Pooling%2Fconfig.json=&etag=%22d1514c3162bbe87b343f565fadc62e6c06f04f03%22 "HTTP/1.1 200 OK"
+2026-12-31 14:42:43,069 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-31 14:42:43,924 INFO support.ingest | indexed 27 chunks into /workspace/repos/langgraph-vs-langchain-production-chatbot/chroma_db (support_docs_minilm)
+2026-12-31 14:42:55,984 INFO root | warm-up took 12.0s
+2026-12-31 14:43:59,386 INFO root | d1 linear_chain correct           63.4s calls=1 retries=0
+2026-12-31 14:45:01,587 INFO root | d1 langgraph    correct           62.2s calls=2 retries=0
+2026-12-31 14:45:39,682 INFO root | d2 langgraph    correct           38.1s calls=2 retries=0
+2026-12-31 14:46:11,098 INFO root | d2 linear_chain correct           31.4s calls=1 retries=0
+2026-12-31 14:47:09,068 INFO root | d3 linear_chain correct           58.0s calls=1 retries=0
+2026-12-31 14:47:56,886 INFO root | d3 langgraph    correct           47.8s calls=2 retries=0
+2026-12-31 14:48:38,337 INFO root | d4 langgraph    correct           41.5s calls=2 retries=0
+2026-12-31 14:49:18,704 INFO root | d4 linear_chain correct           40.4s calls=1 retries=0
+2026-12-31 14:49:45,967 INFO root | d5 linear_chain correct           27.3s calls=1 retries=0
+2026-12-31 14:50:13,972 INFO root | d5 langgraph    correct           28.0s calls=2 retries=0
+2026-12-31 14:50:59,257 INFO root | w1 langgraph    over_refusal      45.3s calls=2 retries=0
+2026-12-31 14:51:23,450 INFO root | w1 linear_chain over_refusal      24.2s calls=1 retries=0
+2026-12-31 14:53:01,207 INFO root | w2 linear_chain wrong_answer      97.8s calls=1 retries=0
+2026-12-31 14:54:16,108 INFO root | w2 langgraph    wrong_answer      74.9s calls=2 retries=0
+2026-12-31 14:56:06,193 INFO root | w3 langgraph    correct          110.1s calls=4 retries=1
+2026-12-31 14:57:08,298 INFO root | w3 linear_chain correct           62.1s calls=1 retries=0
+2026-12-31 14:57:54,827 INFO root | w4 linear_chain correct           46.5s calls=1 retries=0
+2026-12-31 14:58:42,579 INFO root | w4 langgraph    correct           47.8s calls=2 retries=0
+2026-12-31 15:00:28,544 INFO root | w5 langgraph    correct          106.0s calls=4 retries=1
+2026-12-31 15:02:00,199 INFO root | w5 linear_chain correct           91.7s calls=1 retries=0
+2026-12-31 15:03:22,509 INFO root | w6 linear_chain correct           82.3s calls=1 retries=0
+2026-12-31 15:04:38,376 INFO root | w6 langgraph    correct           75.9s calls=2 retries=0
+2026-12-31 15:06:40,262 INFO root | u1 langgraph    correct_refusal  121.9s calls=8 retries=3
+2026-12-31 15:06:54,599 INFO root | u1 linear_chain correct_refusal   14.3s calls=1 retries=0
+2026-12-31 15:07:11,311 INFO root | u2 linear_chain correct_refusal   16.7s calls=1 retries=0
+2026-12-31 15:07:35,809 INFO root | u2 langgraph    correct_refusal   24.5s calls=2 retries=0
+2026-12-31 15:09:05,921 INFO root | u3 langgraph    correct_refusal   90.1s calls=8 retries=3
+2026-12-31 15:09:27,199 INFO root | u3 linear_chain correct_refusal   21.3s calls=1 retries=0
+system | category | n | accuracy_pct | hallucination_pct | mean_retries | mean_llm_calls | mean_latency_s
+linear_chain | direct | 5 | 100.0 |  | 0.0 | 1.0 | 44.1
+linear_chain | weak | 6 | 66.7 |  | 0.0 | 1.0 | 67.4
+linear_chain | unanswerable | 3 | 100.0 | 0.0 | 0.0 | 1.0 | 17.4
+linear_chain | all | 14 | 85.7 | 0.0 | 0.0 | 1.0 | 48.4
+langgraph | direct | 5 | 100.0 |  | 0.0 | 2.0 | 43.5
+langgraph | weak | 6 | 66.7 |  | 0.33 | 2.67 | 76.6
+langgraph | unanswerable | 3 | 100.0 | 0.0 | 2.0 | 6.0 | 78.8
+langgraph | all | 14 | 85.7 | 0.0 | 0.57 | 3.14 | 65.3

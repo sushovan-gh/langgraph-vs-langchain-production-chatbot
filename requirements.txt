@@ -1,0 +1,22 @@
+# Full install for the UI, API, real Ollama mode and the benchmark (Python 3.13).
+# torch comes from the CPU-only index so no CUDA wheels are downloaded.
+--extra-index-url https://download.pytorch.org/whl/cpu
+langgraph==1.3.6
+langgraph-checkpoint-sqlite==3.2.0
+langchain-core==1.9.8
+langchain-ollama==1.2.0
+langchain-huggingface==1.3.0
+langchain-chroma==1.2.0
+chromadb==1.5.9
+sentence-transformers==6.3.0
+torch==2.16.0+cpu
+fastapi==0.170.9
+uvicorn==0.58.0
+httpx==0.29.0
+pydantic==2.14.4
+streamlit==1.69.0
+python-dotenv==1.2.5
+matplotlib==3.11.2
+pillow==13.0.0
+pytest==9.2.0
+ruff==0.17.8

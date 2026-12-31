@@ -1,0 +1,9 @@
+system,category,n,accuracy_pct,hallucination_pct,wrong_answer_pct,over_refusal_pct,mean_retries,mean_llm_calls,mean_output_tokens,mean_latency_s,p50_latency_s,max_latency_s
+linear_chain,direct,5,100.0,,0.0,0.0,0.0,1.0,28.4,44.1,40.4,63.4
+linear_chain,weak,6,66.7,,16.7,16.7,0.0,1.0,50.0,67.4,72.2,97.8
+linear_chain,unanswerable,3,100.0,0.0,,,0.0,1.0,11.0,17.4,16.7,21.3
+linear_chain,all,14,85.7,0.0,9.1,9.1,0.0,1.0,33.9,48.4,43.5,97.8
+langgraph,direct,5,100.0,,0.0,0.0,0.0,2.0,37.4,43.5,41.5,62.2
+langgraph,weak,6,66.7,,16.7,16.7,0.33,2.67,58.8,76.6,75.4,110.1
+langgraph,unanswerable,3,100.0,0.0,,,2.0,6.0,55.0,78.8,90.1,121.9
+langgraph,all,14,85.7,0.0,9.1,9.1,0.57,3.14,50.4,65.3,55.0,121.9

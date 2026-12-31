@@ -1,0 +1,20 @@
+[project]
+name = "langgraph-vs-langchain-production-chatbot"
+version = "0.1.0"
+description = "Support ticket assistant built twice: a LangGraph state machine and a linear LangChain chain."
+requires-python = ">=3.13"
+license = "MIT"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+extend-exclude = ["scratch"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

@@ -1,0 +1,86 @@
+Mode: MOCK (deterministic fake LLM, hashing embeddings)
+Checkpoint DB: /tmp/support-demo-rhoxkbt3/checkpoints.db
+
+==============================================================================
+SCENARIO A - weak retrieval: linear chain vs LangGraph loop
+==============================================================================
+Question: What is the refund policy for annual plan?
+Ground truth (yearly-commitment-terms.md): full refund within 30 days, then pro-rata credit.
+
+--- Linear LCEL chain (retrieve -> generate, one pass) ---
+sources : ['plans-and-pricing.md', 'refunds.md', 'refunds.md']
+retries : 0
+answer  : Our refund policy for monthly plans is simple: request a refund within 14 days of a charge and we return the full amount of that charge. [refunds.md]
+
+--- LangGraph (retrieve -> grade -> rewrite -> retrieve ... -> generate) ---
+  [log] support.graph | node=retrieve        retry_count=0 doc_grade=-
+  [log] support.graph | node=grade_documents retry_count=0 doc_grade=weak
+  [log] support.graph | rewrite 1/3: 'yearly commitment cancelled refunded 30 days start date'
+  [log] support.graph | node=rewrite_query   retry_count=1 doc_grade=weak
+  [log] support.graph | node=retrieve        retry_count=1 doc_grade=weak
+  [log] support.graph | node=grade_documents retry_count=1 doc_grade=relevant
+  [log] support.graph | node=generate_answer retry_count=1 doc_grade=relevant
+  [log] support.graph | node=propose_action  retry_count=1 doc_grade=relevant
+rewritten_query : yearly commitment cancelled refunded 30 days start date
+sources         : ['yearly-commitment-terms.md', 'yearly-commitment-terms.md', 'refunds.md']
+retry_count     : 1  doc_grade: relevant
+answer          : If you cancel within 30 days of the start date, the full amount is refunded to the original payment method. [yearly-commitment-terms.md]
+
+Contains the 30-day fact -> linear: False, langgraph: True
+
+==============================================================================
+SCENARIO B - kill the process mid-run, resume from the SQLite checkpoint
+==============================================================================
+thread_id=demo-b-330a6a. Starting a worker process that will be killed before rewrite_query...
+  [log] support.graph | node=retrieve        retry_count=0 doc_grade=-
+  [log] support.graph | node=grade_documents retry_count=0 doc_grade=weak
+  [log] support.graph | node=rewrite_query SIMULATED CRASH: process killed before this node ran
+worker exit code: 137 (137 = killed, no cleanup ran)
+
+checkpoints saved before the crash: 4
+last saved state: retry_count=0 doc_grade=weak
+next node to run: ['rewrite_query']
+Resuming with graph.invoke(None, config) - retrieve and grade are NOT re-run:
+
+  [log] support.graph | rewrite 1/3: 'yearly commitment cancelled refunded 30 days start date'
+  [log] support.graph | node=rewrite_query   retry_count=1 doc_grade=weak
+  [log] support.graph | node=retrieve        retry_count=1 doc_grade=weak
+  [log] support.graph | node=grade_documents retry_count=1 doc_grade=relevant
+  [log] support.graph | node=generate_answer retry_count=1 doc_grade=relevant
+  [log] support.graph | node=propose_action  retry_count=1 doc_grade=relevant
+
+answer after resume: If you cancel within 30 days of the start date, the full amount is refunded to the original payment method. [yearly-commitment-terms.md]
+checkpoints now: 9
+
+==============================================================================
+SCENARIO C - human-in-the-loop approval before a database write
+==============================================================================
+  [log] support.graph | node=retrieve        retry_count=0 doc_grade=-
+  [log] support.graph | node=grade_documents retry_count=0 doc_grade=relevant
+  [log] support.graph | node=generate_answer retry_count=0 doc_grade=relevant
+  [log] support.graph | node=propose_action  retry_count=0 doc_grade=relevant
+
+thread_id=demo-c-96b272
+user: Please create a ticket: our CSV export is blocked and we cannot download invoices.
+status: awaiting_approval
+proposed_action: {'action_id': 'f708fac0-8981-4eb3-b4c5-ff3d075d606f', 'kind': 'create_ticket', 'title': 'Our CSV export is blocked and we cannot download invoices', 'description': 'Customer message: Please create a ticket: our CSV export is blocked and we cannot download invoices.\nAssistant answer: Workspace owners can export all projects as JSON or CSV from Settings > Data. [data-export-and-deletion.md]', 'priority': 'high'}
+tickets in DB while paused: 0 (before: 0)
+reviewer clicks APPROVE -> graph resumes with Command(resume=...)
+  [log] support.graph | node=human_approval  retry_count=0 doc_grade=relevant
+  [log] support.graph | node=execute_action  retry_count=0 doc_grade=relevant
+assistant: Ticket #1 created.
+tickets in DB after approve: 1
+  [log] support.graph | node=retrieve        retry_count=0 doc_grade=-
+  [log] support.graph | node=grade_documents retry_count=0 doc_grade=relevant
+  [log] support.graph | node=generate_answer retry_count=0 doc_grade=relevant
+  [log] support.graph | node=propose_action  retry_count=0 doc_grade=relevant
+
+thread_id=demo-c-48b0d5
+user: Please create a ticket: our CSV export is blocked and we cannot download invoices.
+status: awaiting_approval
+proposed_action: {'action_id': '87750c1c-6547-4f77-95fe-fb172b0dca96', 'kind': 'create_ticket', 'title': 'Our CSV export is blocked and we cannot download invoices', 'description': 'Customer message: Please create a ticket: our CSV export is blocked and we cannot download invoices.\nAssistant answer: Workspace owners can export all projects as JSON or CSV from Settings > Data. [data-export-and-deletion.md]', 'priority': 'high'}
+tickets in DB while paused: 1 (before: 1)
+reviewer clicks REJECT -> graph resumes with Command(resume=...)
+  [log] support.graph | node=human_approval  retry_count=0 doc_grade=relevant
+assistant: Ticket action rejected by the reviewer. Nothing was written to the database.
+tickets in DB after reject: 1

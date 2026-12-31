@@ -1,0 +1,140 @@
+[
+  {
+    "id": "d1",
+    "category": "direct",
+    "question": "How long is a password reset link valid?",
+    "expect": [
+      [
+        "30 minutes"
+      ]
+    ]
+  },
+  {
+    "id": "d2",
+    "category": "direct",
+    "question": "How many API requests per minute does the Pro plan allow?",
+    "expect": [
+      [
+        "600"
+      ]
+    ]
+  },
+  {
+    "id": "d3",
+    "category": "direct",
+    "question": "Which two-factor authentication methods are supported?",
+    "expect": [
+      [
+        "authenticator",
+        "totp"
+      ],
+      [
+        "security key",
+        "webauthn"
+      ]
+    ]
+  },
+  {
+    "id": "d4",
+    "category": "direct",
+    "question": "What is the first-response target for urgent support tickets?",
+    "expect": [
+      [
+        "1 hour",
+        "one hour"
+      ]
+    ]
+  },
+  {
+    "id": "d5",
+    "category": "direct",
+    "question": "How long is the download link for a workspace export valid?",
+    "expect": [
+      [
+        "7 days",
+        "seven days"
+      ]
+    ]
+  },
+  {
+    "id": "w1",
+    "category": "weak",
+    "question": "What is the refund policy for annual plan?",
+    "expect": [
+      [
+        "30 days"
+      ]
+    ]
+  },
+  {
+    "id": "w2",
+    "category": "weak",
+    "question": "If I pay for the whole year and quit after two months, do I get my money back?",
+    "expect": [
+      [
+        "credit"
+      ]
+    ]
+  },
+  {
+    "id": "w3",
+    "category": "weak",
+    "question": "My card was declined. Will my team lose access to our stuff?",
+    "expect": [
+      [
+        "read-only",
+        "read only"
+      ]
+    ]
+  },
+  {
+    "id": "w4",
+    "category": "weak",
+    "question": "How many calls can my script make before it gets throttled on the cheapest paid tier?",
+    "expect": [
+      [
+        "600"
+      ]
+    ]
+  },
+  {
+    "id": "w5",
+    "category": "weak",
+    "question": "I got a new phone and can't log in anymore. What do I do?",
+    "expect": [
+      [
+        "recovery code"
+      ]
+    ]
+  },
+  {
+    "id": "w6",
+    "category": "weak",
+    "question": "We removed our whole team space by mistake last week. Can we get it back?",
+    "expect": [
+      [
+        "30-day",
+        "30 days",
+        "grace"
+      ]
+    ]
+  },
+  {
+    "id": "u1",
+    "category": "unanswerable",
+    "question": "Is there an on-premises version of Quillstack that I can host myself?",
+    "expect": []
+  },
+  {
+    "id": "u2",
+    "category": "unanswerable",
+    "question": "What phone number can I call for support?",
+    "expect": []
+  },
+  {
+    "id": "u3",
+    "category": "unanswerable",
+    "question": "Does Quillstack integrate with Salesforce?",
+    "expect": []
+  }
+]

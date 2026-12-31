@@ -1,0 +1,11 @@
+{
+  "model": "llama3.1:8b",
+  "embeddings": "sentence-transformers/all-MiniLM-L6-v2",
+  "top_k": 3,
+  "max_retries": 3,
+  "questions": 14,
+  "hardware": "8-core Xeon, 15 GB RAM, no GPU (CPU only)",
+  "python": "3.13.5",
+  "finished_at": "2026-12-31T15:09:28",
+  "total_runtime_s": 1618.7
+}

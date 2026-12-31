@@ -1,0 +1,44 @@
+2026-12-31 15:10:20,450 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 9303.01it/s]
+2026-12-31 15:10:20,632 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-31 15:10:20,657 INFO httpx2 | HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-31 15:10:20,712 INFO httpx2 | HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-31 15:10:20,712 WARNING huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-31 15:10:25,694 INFO root | warm-up took 4.8s
+2026-12-31 15:10:59,566 INFO root | d1 linear_chain correct           33.9s calls=1 retries=0
+2026-12-31 15:11:39,914 INFO root | d1 langgraph    correct           40.3s calls=2 retries=0
+2026-12-31 15:12:04,236 INFO root | d2 langgraph    correct           24.3s calls=2 retries=0
+2026-12-31 15:12:29,417 INFO root | d2 linear_chain correct           25.2s calls=1 retries=0
+2026-12-31 15:13:10,412 INFO root | d3 linear_chain correct           41.0s calls=1 retries=0
+2026-12-31 15:13:55,808 INFO root | d3 langgraph    correct           45.4s calls=2 retries=0
+2026-12-31 15:14:28,183 INFO root | d4 langgraph    correct           32.4s calls=2 retries=0
+2026-12-31 15:14:57,399 INFO root | d4 linear_chain correct           29.2s calls=1 retries=0
+2026-12-31 15:15:18,413 INFO root | d5 linear_chain correct           21.0s calls=1 retries=0
+2026-12-31 15:15:46,133 INFO root | d5 langgraph    correct           27.7s calls=2 retries=0
+2026-12-31 15:17:08,321 INFO root | w1 langgraph    over_refusal      82.2s calls=8 retries=3
+2026-12-31 15:17:22,206 INFO root | w1 linear_chain over_refusal      13.9s calls=1 retries=0
+2026-12-31 15:18:28,773 INFO root | w2 linear_chain wrong_answer      66.6s calls=1 retries=0
+2026-12-31 15:19:25,043 INFO root | w2 langgraph    wrong_answer      56.3s calls=2 retries=0
+2026-12-31 15:20:20,611 INFO root | w3 langgraph    correct           55.6s calls=2 retries=0
+2026-12-31 15:21:12,674 INFO root | w3 linear_chain correct           52.1s calls=1 retries=0
+2026-12-31 15:21:47,143 INFO root | w4 linear_chain correct           34.5s calls=1 retries=0
+2026-12-31 15:22:25,943 INFO root | w4 langgraph    correct           38.8s calls=2 retries=0
+2026-12-31 15:23:32,620 INFO root | w5 langgraph    correct           66.7s calls=2 retries=0
+2026-12-31 15:24:43,687 INFO root | w5 linear_chain correct           71.1s calls=1 retries=0
+2026-12-31 15:25:23,093 INFO root | w6 linear_chain correct           39.4s calls=1 retries=0
+2026-12-31 15:26:00,002 INFO root | w6 langgraph    correct           36.9s calls=2 retries=0
+2026-12-31 15:27:46,095 INFO root | u1 langgraph    correct_refusal  106.1s calls=8 retries=3
+2026-12-31 15:28:00,424 INFO root | u1 linear_chain correct_refusal   14.3s calls=1 retries=0
+2026-12-31 15:28:14,658 INFO root | u2 linear_chain correct_refusal   14.2s calls=1 retries=0
+2026-12-31 15:28:29,888 INFO root | u2 langgraph    correct_refusal   15.2s calls=2 retries=0
+2026-12-31 15:29:30,347 INFO root | u3 langgraph    correct_refusal   60.5s calls=8 retries=3
+2026-12-31 15:29:37,343 INFO root | u3 linear_chain correct_refusal    7.0s calls=1 retries=0
+system | category | n | accuracy_pct | hallucination_pct | mean_retries | mean_llm_calls | mean_latency_s
+linear_chain | direct | 5 | 100.0 |  | 0.0 | 1.0 | 30.1
+linear_chain | weak | 6 | 66.7 |  | 0.0 | 1.0 | 46.2
+linear_chain | unanswerable | 3 | 100.0 | 0.0 | 0.0 | 1.0 | 11.9
+linear_chain | all | 14 | 85.7 | 0.0 | 0.0 | 1.0 | 33.1
+langgraph | direct | 5 | 100.0 |  | 0.0 | 2.0 | 34.0
+langgraph | weak | 6 | 66.7 |  | 0.5 | 3.0 | 56.1
+langgraph | unanswerable | 3 | 100.0 | 0.0 | 2.0 | 6.0 | 60.6
+langgraph | all | 14 | 85.7 | 0.0 | 0.64 | 3.29 | 49.2
